@@ -306,7 +306,7 @@ private fun LocationCard(
 
             if (nearbyStations.isNotEmpty() && isTracking) {
                 Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -381,13 +381,12 @@ private fun DebugLogCard(logs: List<DebugLogger.LogEntry>) {
                 }
             }
 
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            TabRow(selectedTabIndex = selectedTab) {
                 tabs.forEachIndexed { index, title ->
-                    SegmentedButton(
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = tabs.size),
-                        onClick = { selectedTab = index },
+                    Tab(
                         selected = selectedTab == index,
-                        label = { Text(title, fontSize = 11.sp, maxLines = 1) }
+                        onClick = { selectedTab = index },
+                        text = { Text(title, fontSize = 11.sp, maxLines = 1) }
                     )
                 }
             }
