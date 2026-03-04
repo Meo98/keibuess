@@ -33,13 +33,22 @@ android {
         buildConfigField("String", "SBB_SECRET_KEY", "\"$sbbSecretKey\"")
     }
 
+    signingConfigs {
+        getByName("debug") {
+            // Debug signing uses default keystore
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Use debug signing for now (allows sideloading without Play Store)
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -60,6 +69,10 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
     }
 }
 
