@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Local config with secrets
+local.properties
+
+# Kotlin
+*.class
+
+# Android
+*.apk
+*.aab
+*.dex
+*.ap_
+
+# Logs
+*.log
+build.log
+
+# Generated
+app/src/main/assets/
+gen/
+
+# Key stores
+*.jks
+*.keystore
+
+# Python
+__pycache__/
+*.pyc
+
+# Scripts (dev-only)
+sell_*.py
+run_*.sh
