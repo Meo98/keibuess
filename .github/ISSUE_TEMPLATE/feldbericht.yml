@@ -1,0 +1,46 @@
+name: Feldbericht
+description: Wie hat KeiBuess im Alltag erkannt? Hilft beim Einstellen der Schwellenwerte.
+labels: [feldbericht]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke! **Bitte keine Adressen, Wohnorte oder Haltestellen bei dir zu Hause angeben.**
+  - type: input
+    id: phone
+    attributes:
+      label: Handy und Android-Version
+      placeholder: OnePlus CPH2747, Android 17
+    validations:
+      required: true
+  - type: input
+    id: sbb
+    attributes:
+      label: Version der SBB-App
+      placeholder: "12.60"
+  - type: dropdown
+    id: vehicle
+    attributes:
+      label: Verkehrsmittel
+      multiple: true
+      options: [Bus, Tram, S-Bahn / Regionalzug, Fernverkehr, Schiff, Anderes]
+  - type: textarea
+    id: rssi
+    attributes:
+      label: rssi-Werte aus dem Protokoll
+      description: Beim Einfahren an der Haltestelle, im Fahrzeug, bei vorbeifahrenden Fahrzeugen.
+      placeholder: |
+        Einfahren: -72 … -60
+        Drinnen: -55 … -65
+        Vorbeifahrender Bus zu Hause: -85
+  - type: dropdown
+    id: result
+    attributes:
+      label: Wie war die Auslösung?
+      options: [Genau richtig, Zu spät, Zu früh, Gar nicht, Fehlalarm ohne Einsteigen]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Was sonst auffiel

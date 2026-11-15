@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+.idea/
+*.iml
+# Fertige Apps werden (vorerst) nicht veröffentlicht – jede*r baut selbst.
+*.apk
+*.aab
+*.apks
+# Wird vor dem Bauen frisch aus opentransportdata.swiss erzeugt (tools/build_stops.py)
+app/src/main/assets/stops.csv

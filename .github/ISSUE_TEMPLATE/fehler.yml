@@ -1,0 +1,28 @@
+name: Fehler
+description: Die App, ein Skript oder der Prompt hat etwas falsch gemacht
+labels: [bug]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Welcher Teil
+      options: [Erkennung (Beacon/Haltestelle), EasyRide-Status, EasyRide öffnen / Auto-Wischen, Alarm, Oberfläche, Bauen / Installieren, Der Prompt (PROMPT.md)]
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Handy, Android-Version, SBB-App-Version
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert, und was hast du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Protokoll (ohne Orte)
+      render: text

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KeiBuess</string>
+    <string name="accessibility_description">Öffnet beim Einsteigen EasyRide in der SBB-App. Im Modus «Auto» wischt KeiBuess den Check-in-Slider selber. Liest nur Bildschirminhalte der SBB-App.</string>
+</resources>
