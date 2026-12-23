@@ -9,19 +9,31 @@ Die Nutzungsbedingungen verlangen Quellenangabe und aktuelle Daten: darum liegt 
 erzeugte Datei nicht im Repo, sondern wird vor dem Bauen frisch erzeugt.
 Ausgabe pro Zeile: lat;lon;Art;Name  (Art T = Bahnhof mit Zug, S = sonstige Haltestelle)  (nur Schweizer Haltestellen mit Koordinaten)
 """
-import csv, sys, pathlib, tempfile, urllib.request
+import csv, re, sys, pathlib, tempfile, urllib.request
 
-URL = ("https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/"
-       "resource/317d45ba-6ec6-442d-89e4-9999fe07ba6d/download/actual-date-swiss-service-point.csv")
+# Die Adresse der Datei wechselt (die Kennung im Pfad ändert sich bei jeder neuen Ausgabe).
+# Darum zuerst die Datensatz-Seite lesen und dort den aktuellen Link suchen.
+PAGE = "https://data.opentransportdata.swiss/dataset/service-point-v2"
+LINK = re.compile(r'href="(https://data\.opentransportdata\.swiss/[^"]+/download/actual-date-swiss-service-point\.csv)"')
+# Der Server sperrt die Standard-Kennung von Python (403) – darum eine neutrale Kennung.
+HEADERS = {"User-Agent": "keibuess-build-stops/1.0"}
+
+
+def fetch(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS))
+
 
 if len(sys.argv) > 1:
     src = sys.argv[1]
 else:
     src = str(pathlib.Path(tempfile.gettempdir()) / "keibuess-service-points.csv")
-    print(f"Lade {URL} ...")
-    # Der Server sperrt die Standard-Kennung von Python (403) – darum eine neutrale Kennung.
-    req = urllib.request.Request(URL, headers={"User-Agent": "keibuess-build-stops/1.0"})
-    with urllib.request.urlopen(req) as r, open(src, "wb") as f:
+    with fetch(PAGE) as r:
+        m = LINK.search(r.read().decode("utf-8", "replace"))
+    if not m:
+        sys.exit(f"Kein Link auf actual-date-swiss-service-point.csv auf {PAGE} gefunden. "
+                 "Datei von Hand laden und als Argument übergeben.")
+    print(f"Lade {m.group(1)} ...")
+    with fetch(m.group(1)) as r, open(src, "wb") as f:
         while chunk := r.read(1 << 20):
             f.write(chunk)
 out = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/assets/stops.csv"

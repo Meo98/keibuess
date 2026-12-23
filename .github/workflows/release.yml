@@ -68,15 +68,19 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew :app:testReleaseUnitTest :app:assembleRelease --no-daemon
 
+      # Der Schlüssel wird nach dem Bauen nicht mehr gebraucht.
+      - name: Keystore löschen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
       - name: APK benennen
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk "dist/keibuess-${GITHUB_REF_NAME}.apk"
 
       # Testphase: als Vorabversion markiert, bis die Schwellen im Feld bestätigt sind.
+      # Bewusst die vorinstallierte GitHub-CLI statt einer fremden Action.
       - name: GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*.apk
-          generate_release_notes: true
-          prerelease: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.apk --verify-tag --generate-notes --prerelease
