@@ -1,0 +1,1 @@
+Detects a check-in from the EasyRide screen too (no more alarms while checked in), new alarm button "Already checked in", state survives when the system stops the app, invalid signal strength ignored.

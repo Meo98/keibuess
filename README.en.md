@@ -17,7 +17,7 @@
 > **KeiBuess is in its test phase.** It runs in everyday use on one phone (OnePlus, Android 17),
 > but the detection thresholds have not yet been tuned in the field. I keep improving
 > the app. Don't rely on it blindly yet: **buying your ticket remains your responsibility.**
-> There is no ready-made app (APK) for now – you build it yourself with the instructions below.
+> A ready-made pre-release (APK) is available under [Releases](https://github.com/Meo98/keibuess/releases). You can also build the app yourself with the instructions below.
 
 <p align="center">
   <img src="docs/start.png" width="240" alt="Home screen: status ready, EasyRide not checked in, mode selection">
@@ -137,7 +137,7 @@ would tap yourself – for your real journey, at the correct fare. The «Automat
 is an accessibility aid for yourself; whether SBB considers that "intended use"
 has not been clarified. If you want to be on the safe side, use «EasyRide öffnen» (open EasyRide).
 
-**Is KeiBuess on the Play Store or available as an APK?** Not yet. Only once the test phase is over will I consider publishing it.
+**Is KeiBuess on the Play Store or available as an APK?** As an APK, yes: pre-releases are under [Releases](https://github.com/Meo98/keibuess/releases). Not on the Play Store; other stores may follow after the test phase.
 
 **Does it work with FAIRTIQ?** Partly: KeiBuess detects an ongoing FAIRTIQ journey and then stays quiet,
 but it opens the SBB app for reminders.

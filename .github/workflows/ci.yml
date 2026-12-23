@@ -1,0 +1,27 @@
+name: CI
+
+# Baut und testet jeden Pull Request und jeden Push auf main. Keine Secrets nötig.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Haltestellenliste erzeugen
+        run: python3 tools/build_stops.py
+      - name: Tests und Debug-Build
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon

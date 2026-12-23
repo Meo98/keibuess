@@ -1,0 +1,1 @@
+Erkennt «eingecheckt» auch am EasyRide-Bildschirm (kein Alarm mehr trotz Check-in), neuer Knopf «Bin schon eingecheckt» im Alarm, Zustand überlebt das Beenden durch das System, ungültige Signalstärke wird ignoriert.

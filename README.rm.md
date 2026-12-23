@@ -18,7 +18,7 @@
 > **KeiBuess è en la fasa da test.** Ella funcziuna en il mintgadi sin in telefonin (OnePlus, Android 17),
 > ma las valurs limitas per la renconuschientscha n'èn anc betg adattadas en il champ. Jau meglier
 > l'app cuntinuadamain. Na ta fida anc betg a l'orba: **cumprar il bigliet resta tia responsabladad.**
-> Ina app finida (APK) n'exista per il mument betg – ti la construeschas sez cun l'instrucziun sutvart.
+> Ina versiun preliminara finida (APK) chattas ti sut [Releases](https://github.com/Meo98/keibuess/releases). Ti pos era construir l'app sez cun l'instrucziun sutvart.
 
 <p align="center">
   <img src="docs/start.png" width="240" alt="Visur da partenza: status pront, EasyRide betg registrà, tscherna dal modus">
@@ -138,7 +138,7 @@ smatgassas sez – per tes viadi vair, al pretsch correct. Il modus «Automatisc
 è in agid d'utilisaziun per tai sez; sche las VFF considereschan quai sco «utilisaziun confurma a las disposiziuns»,
 n'è betg sclerì. Tgi che vul esser segir, dovra «EasyRide öffnen» (avrir EasyRide).
 
-**Datti KeiBuess en il Play Store u sco APK?** Anc betg. Pir cura che la fasa da test è finida, ponderesch jau ina publicaziun.
+**Datti KeiBuess en il Play Store u sco APK?** Sco APK gea: versiuns preliminaras chattas ti sut [Releases](https://github.com/Meo98/keibuess/releases). En il Play Store betg.
 
 **Funcziuna quai cun FAIRTIQ?** Per part: KeiBuess renconuscha in viadi FAIRTIQ en curs e resta lura quieta,
 avra però l'app da las VFF per regurdar.

@@ -1,0 +1,16 @@
+KeiBuess ("no fine" in Swiss German) reminds you to buy your ticket. Swiss buses, trams and trains carry Bluetooth beacons. When you stand at a stop and a vehicle pulls in, KeiBuess vibrates and opens the EasyRide slider of the SBB Mobile app. You swipe yourself. If you do not check in, a loud alarm follows, even in silent mode.
+
+<b>Test phase.</b> Thresholds are still being tuned. Do not rely on it alone.
+
+<b>How it works</b>
+<ul>
+<li>The Bluetooth chip filters for the public transport beacons itself, so the app uses almost no battery.</li>
+<li>A built-in list of Swiss stops tells the app whether you are waiting at a stop. A bus passing your home does not trigger it.</li>
+<li>It reads the EasyRide notification and the EasyRide screen to know whether you are already checked in.</li>
+</ul>
+
+<b>Three modes</b>: observe only, open EasyRide (default), or swipe the slider for you (accessibility service, off by default).
+
+<b>Privacy</b>: no internet permission, no account, no trackers. Location is used on the device only.
+
+<b>Requires</b> the SBB Mobile app with EasyRide set up (or FAIRTIQ for the checked-in detection). Not affiliated with SBB. The app never buys a ticket by itself in the default mode, and it does not replace a valid ticket.

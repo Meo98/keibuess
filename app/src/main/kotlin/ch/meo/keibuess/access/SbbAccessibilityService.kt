@@ -15,6 +15,7 @@ import android.view.accessibility.AccessibilityEvent
 import ch.meo.keibuess.alarm.Alarm
 import ch.meo.keibuess.beacon.BeaconScanner
 import ch.meo.keibuess.core.Brain
+import ch.meo.keibuess.core.EasyRideClassifier
 import ch.meo.keibuess.core.EasyRideClassifier.SBB_PACKAGE
 import ch.meo.keibuess.core.EasyRideState
 import ch.meo.keibuess.core.Log
@@ -63,7 +64,29 @@ class SbbAccessibilityService : AccessibilityService() {
     fun showActivity(intent: Intent) = startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
     override fun onAccessibilityEvent(e: AccessibilityEvent) {
-        if (pending() && e.packageName == SBB_PACKAGE) trySwipe()
+        if (e.packageName != SBB_PACKAGE) return
+        // Beim Fensterwechsel neu lesen, auch wenn der Text gleich geblieben ist.
+        if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) lastSliderDesc = null
+        readScreen()
+        if (pending()) trySwipe()
+    }
+
+    private var lastSliderDesc: String? = null
+
+    /**
+     * Zweite Quelle für "eingecheckt": Ist der EasyRide-Slider sichtbar, sagt seine Beschriftung,
+     * ob man ein- oder ausgecheckt ist – auch wenn die SBB-App keine Benachrichtigung zeigt.
+     */
+    private fun readScreen() {
+        val root = rootInActiveWindow ?: return
+        if (root.packageName != SBB_PACKAGE) return
+        val slider = root.findAccessibilityNodeInfosByViewId("$SBB_PACKAGE:id/sliderBox").firstOrNull() ?: return
+        val desc = slider.contentDescription?.toString() ?: return
+        if (desc == lastSliderDesc) return
+        lastSliderDesc = desc
+        val state = EasyRideClassifier.screen(desc)
+        Log.i("EasyRide-Bildschirm: «$desc» → " + when (state) { true -> "eingecheckt"; false -> "ausgecheckt"; null -> "unbekannt" })
+        if (state != null) Brain.onScreenState(state)
     }
 
     private fun pending() = System.currentTimeMillis() < swipeUntil

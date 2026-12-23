@@ -142,7 +142,7 @@ class MainActivity : Activity() {
             row(headline, if (missing > 0) "$missing Punkt(e) unten einrichten" else "Wartet auf den Einstieg",
                 end = ui.dot(color)).apply { minimumHeight = ui.dp(76) }
             row("EasyRide", when (Brain.easyRide) {
-                EasyRideState.CHECKED_IN -> "Eingecheckt"
+                EasyRideState.CHECKED_IN -> if (Brain.confirmedWithoutNotification) "Eingecheckt (ohne Benachrichtigung der SBB-App)" else "Eingecheckt"
                 EasyRideState.PROCESSING -> "Reise wird verarbeitet"
                 EasyRideState.NONE -> "Nicht eingecheckt"
             })

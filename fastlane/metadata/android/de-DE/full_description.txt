@@ -1,0 +1,16 @@
+KeiBuess erinnert dich ans Billett. Busse, Trams und Züge in der Schweiz haben Bluetooth-Beacons. Stehst du an einer Haltestelle und ein Fahrzeug fährt ein, vibriert KeiBuess und öffnet den EasyRide-Slider der App SBB Mobile. Wischen tust du selber. Checkst du nicht ein, folgt ein lauter Alarm, auch bei Lautlos.
+
+<b>Testphase.</b> Die Schwellen werden noch eingestellt. Verlass dich nicht allein darauf.
+
+<b>So funktioniert es</b>
+<ul>
+<li>Der Bluetooth-Chip filtert selber auf die ÖV-Beacons, die App braucht fast keinen Akku.</li>
+<li>Eine eingebaute Liste der Schweizer Haltestellen sagt der App, ob du an einer Haltestelle wartest. Ein Bus, der an deiner Wohnung vorbeifährt, löst nicht aus.</li>
+<li>Sie liest die EasyRide-Benachrichtigung und den EasyRide-Bildschirm und weiss so, ob du schon eingecheckt bist.</li>
+</ul>
+
+<b>Drei Modi</b>: nur beobachten, EasyRide öffnen (Standard) oder den Slider für dich wischen (Bedienungshilfe, standardmässig aus).
+
+<b>Datenschutz</b>: keine Internet-Berechtigung, kein Konto, keine Tracker. Der Standort bleibt auf dem Gerät.
+
+<b>Voraussetzung</b>: SBB Mobile mit eingerichtetem EasyRide (oder FAIRTIQ für die Erkennung «eingecheckt»). Keine Verbindung zur SBB. Im Standardmodus löst die App nie selber ein Billett, und sie ersetzt kein gültiges Billett.

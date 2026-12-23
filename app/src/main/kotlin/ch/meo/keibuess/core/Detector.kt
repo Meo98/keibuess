@@ -10,7 +10,7 @@ data class Sighting(val timeMs: Long, val major: Int, val minor: Int, val rssi: 
  * - Sonst (zu Hause, Trottoir): ein vorbeifahrender Bus löst nie aus. Nur wenn derselbe
  *   Wagen über [VEHICLE_DWELL_MS] stark sichtbar bleibt, sitzt man offenbar schon drin.
  */
-class Detector {
+class Detector(quietUntilMs: Long = 0L) {
     companion object {
         const val MIN_RSSI = -95
         const val STOP_RSSI = -80
@@ -25,7 +25,9 @@ class Detector {
     }
 
     private val recent = ArrayDeque<Sighting>()
-    private var quietUntil = 0L
+    /** Bis wann nicht erinnert wird. Lesbar, damit es einen Neustart des Prozesses überlebt. */
+    var quietUntil = quietUntilMs
+        private set
 
     fun onEasyRideChanged(old: EasyRideState, new: EasyRideState, nowMs: Long) {
         if (new == EasyRideState.CHECKED_IN) recent.clear()
@@ -51,7 +53,8 @@ class Detector {
 
     /** true = jetzt erinnern. [atStop] null = Standort noch unbekannt. */
     fun onSighting(s: Sighting, state: EasyRideState, atStop: Boolean?): Boolean {
-        if (s.rssi < MIN_RSSI) return false
+        // rssi >= 0 gibt es bei Funk nicht: 127 heisst "Signalstärke unbekannt".
+        if (s.rssi < MIN_RSSI || s.rssi >= 0) return false
         recent.addLast(s)
         while (recent.isNotEmpty() && recent.first().timeMs < s.timeMs - WINDOW_MS) recent.removeFirst()
         if (!armed(state, s.timeMs)) return false

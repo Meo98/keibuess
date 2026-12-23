@@ -17,7 +17,7 @@
 > **KeiBuess est en phase de test.** Elle tourne au quotidien sur un téléphone (OnePlus, Android 17),
 > mais les seuils de détection ne sont pas encore réglés sur le terrain. J'améliore l'app
 > en continu. Ne t'y fie pas encore aveuglément : **acheter ton titre de transport reste ta responsabilité.**
-> Il n'existe pour l'instant pas d'app prête à l'emploi (APK) – tu la compiles toi-même avec les instructions ci-dessous.
+> Une préversion prête à l'emploi (APK) se trouve sous [Releases](https://github.com/Meo98/keibuess/releases). Tu peux aussi compiler l'app toi-même avec les instructions ci-dessous.
 
 <p align="center">
   <img src="docs/start.png" width="240" alt="Écran d'accueil : statut prêt, EasyRide pas enregistré, choix du mode">
@@ -137,7 +137,7 @@ taperais toi-même – pour ton vrai trajet, au bon prix. Le mode «Automatisch 
 est une aide à l'utilisation pour toi-même ; la question de savoir si les CFF le considèrent comme une «utilisation conforme»
 n'est pas tranchée. Pour jouer la sécurité, utilise «EasyRide öffnen» (ouvrir EasyRide).
 
-**KeiBuess est-elle disponible sur le Play Store ou en APK ?** Pas encore. Ce n'est qu'à la fin de la phase de test que j'envisagerai une publication.
+**KeiBuess est-elle disponible sur le Play Store ou en APK ?** En APK oui : les préversions se trouvent sous [Releases](https://github.com/Meo98/keibuess/releases). Pas sur le Play Store ; d'autres stores suivront peut-être après la phase de test.
 
 **Est-ce que ça marche avec FAIRTIQ ?** En partie : KeiBuess détecte un trajet FAIRTIQ en cours et reste alors silencieuse,
 mais pour le rappel, elle ouvre l'app CFF.

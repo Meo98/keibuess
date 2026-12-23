@@ -122,6 +122,9 @@ class AlarmActivity : Activity() {
             Log.i("Alarm: EasyRide öffnen gedrückt")
             startActivity(Alarm.easyRideIntent()); finish()
         })
+        if (!test) root.addView(ui.pill("Bin schon eingecheckt", primary = false) {
+            Brain.confirm("Knopf im Alarm"); finish()
+        })
         root.addView(ui.pill(if (test) "Test beenden" else "Nicht im Zug", primary = false) {
             if (!test) Brain.notOnTrain(); finish()
         })

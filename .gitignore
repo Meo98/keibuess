@@ -7,7 +7,7 @@ keystore.properties
 *.keystore
 .idea/
 *.iml
-# Fertige Apps werden (vorerst) nicht veröffentlicht – jede*r baut selbst.
+# Fertige Apps gehören nicht ins Repo – sie entstehen über GitHub Releases (.github/workflows/release.yml).
 *.apk
 *.aab
 *.apks

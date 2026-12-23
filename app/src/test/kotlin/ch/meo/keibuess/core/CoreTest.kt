@@ -186,3 +186,43 @@ class StopIndexTest {
         assertEquals(1, StopIndex.parse(sequenceOf("x;y;S;z", "", "47.0;8.0;Name ohne Art", "47.0;8.0;S;A")).size)
     }
 }
+
+class RobustheitTest {
+    private val N = EasyRideState.NONE
+    private val min = 60_000L
+
+    @Test fun `rssi 127 heisst unbekannt und loest nie aus`() {
+        assertFalse(Detector().onSighting(Sighting(0, 15001, 1, 127), N, atStop = true))
+    }
+
+    @Test fun `Ruhezeit ueberlebt einen Neustart des Prozesses`() {
+        val alt = Detector()
+        assertTrue(alt.onSighting(Sighting(0, 15001, 1, -65), N, atStop = true))
+        val neu = Detector(alt.quietUntil)
+        assertFalse(neu.onSighting(Sighting(4 * min, 15001, 1, -65), N, atStop = true))
+        assertTrue(neu.onSighting(Sighting(16 * min, 15001, 1, -65), N, atStop = true))
+    }
+
+    @Test fun `Slider-Beschriftung wird gelesen`() {
+        assertEquals(false, EasyRideClassifier.screen("Start Sie sind aktuell ausgecheckt."))
+        assertEquals(true, EasyRideClassifier.screen("Stopp Sie sind aktuell eingecheckt."))
+        assertEquals(null, EasyRideClassifier.screen("Billette & Abos"))
+        assertEquals(null, EasyRideClassifier.screen(null))
+    }
+
+    @Test fun `Bestaetigung zaehlt wie eingecheckt, ausser die Reise wird verarbeitet`() {
+        assertEquals(EasyRideState.CHECKED_IN, Confirmation.combine(EasyRideState.NONE, confirmed = true))
+        assertEquals(EasyRideState.NONE, Confirmation.combine(EasyRideState.NONE, confirmed = false))
+        assertEquals(EasyRideState.PROCESSING, Confirmation.combine(EasyRideState.PROCESSING, confirmed = true))
+    }
+
+    @Test fun `Bestaetigung haelt waehrend der Fahrt und laeuft danach ab`() {
+        assertFalse(Confirmation.valid(0, 0, 5 * min))
+        // Tram: alle paar Sekunden ein Beacon → gilt weiter.
+        assertTrue(Confirmation.valid(sinceMs = 1, lastBeaconMs = 39 * min, nowMs = 40 * min))
+        // 25 min kein Fahrzeug → vorbei.
+        assertFalse(Confirmation.valid(sinceMs = 1, lastBeaconMs = 40 * min, nowMs = 65 * min))
+        // Stadt mit dauernd Beacons → nach 3 h trotzdem Schluss.
+        assertFalse(Confirmation.valid(sinceMs = 1, lastBeaconMs = 200 * min, nowMs = 201 * min))
+    }
+}

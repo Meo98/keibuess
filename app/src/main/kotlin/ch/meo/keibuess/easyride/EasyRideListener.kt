@@ -28,22 +28,31 @@ class EasyRideListener : NotificationListenerService() {
         sbn.packageName == EasyRideClassifier.SBB_PACKAGE || sbn.packageName == EasyRideClassifier.FAIRTIQ_PACKAGE
 
     /** Gesamtzustand aus allen aktiven Benachrichtigungen; "eingecheckt" gewinnt. */
+    private var lastSeen = ""
+
     private fun recompute() {
+        val seen = StringBuilder()
         val states = runCatching { activeNotifications }.getOrNull().orEmpty().mapNotNull { sbn ->
             val n = sbn.notification
+            val text = n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()
             EasyRideClassifier.classify(
                 sbn.packageName,
                 n.channelId,
                 n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
-                n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString(),
+                text,
                 ongoing = sbn.isOngoing,
-            )
+            )?.also { seen.append("${n.channelId} «${text?.take(80)}» → $it; ") }
+        }
+        // Wortlaut ins Protokoll, damit falsch gedeutete Meldungen auffallen (nur bei Änderung).
+        if (seen.toString() != lastSeen) {
+            lastSeen = seen.toString()
+            Log.i("EasyRide-Meldung: " + lastSeen.ifEmpty { "keine" })
         }
         val state = when {
             EasyRideState.CHECKED_IN in states -> EasyRideState.CHECKED_IN
             EasyRideState.PROCESSING in states -> EasyRideState.PROCESSING
             else -> EasyRideState.NONE
         }
-        Brain.onEasyRideState(state)
+        Brain.onNotificationState(state)
     }
 }

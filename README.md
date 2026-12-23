@@ -14,7 +14,7 @@
 > **KeiBuess ist in der Testphase.** Es läuft im Alltag auf einem Handy (OnePlus, Android 17),
 > die Schwellenwerte für die Erkennung sind aber noch nicht im Feld eingestellt. Ich verbessere
 > die App laufend. Verlass dich noch nicht blind darauf: **das Billett lösen bleibt deine Verantwortung.**
-> Eine fertige App (APK) gibt es vorerst nicht – du baust sie mit der Anleitung unten selbst.
+> Eine fertige Vorabversion (APK) gibt es unter [Releases](https://github.com/Meo98/keibuess/releases). Du kannst die App auch mit der Anleitung unten selbst bauen.
 
 <p align="center">
   <img src="docs/start.png" width="240" alt="Startbildschirm: Status Bereit, EasyRide nicht eingecheckt, Modus-Auswahl">
@@ -134,7 +134,7 @@ selbst tippen würdest – für deine echte Fahrt, zum richtigen Preis. Der Modu
 ist eine Bedienungshilfe für dich selbst; ob die SBB das als «bestimmungsgemässen Gebrauch» sieht,
 ist nicht geklärt. Wer auf Nummer sicher gehen will, nutzt «EasyRide öffnen».
 
-**Gibt es KeiBuess im Play Store oder als APK?** Noch nicht. Erst wenn die Testphase vorbei ist, überlege ich eine Veröffentlichung.
+**Gibt es KeiBuess im Play Store oder als APK?** Als APK ja: Vorabversionen liegen unter [Releases](https://github.com/Meo98/keibuess/releases). Im Play Store nicht, andere Stores folgen vielleicht nach der Testphase.
 
 **Geht das mit FAIRTIQ?** Teilweise: KeiBuess erkennt eine laufende FAIRTIQ-Fahrt und bleibt dann still,
 öffnet zum Erinnern aber die SBB-App.

@@ -1,0 +1,82 @@
+name: Release APK
+
+# Startet bei einem Versions-Tag (z. B. v0.2.0). Ablauf:
+# versionCode/versionName in app/build.gradle.kts erhöhen, committen, pushen, dann
+#   git tag -a v0.2.0 -m "Release 0.2.0" && git push origin v0.2.0
+# Der Tag muss "v" + versionName sein, sonst wird nicht gebaut.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag-Format prüfen
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Tag '$TAG' ist nicht vX.Y.Z." >&2; exit 1
+          fi
+
+      - name: Tag passt zu versionName
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          NAME=$(grep -E '^[[:space:]]*versionName[[:space:]]*=' app/build.gradle.kts | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ "v$NAME" != "$TAG" ]; then
+            echo "Tag '$TAG' passt nicht zu versionName '$NAME'." >&2; exit 1
+          fi
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Die Liste ist nicht im Repo: die Nutzungsbedingungen von opentransportdata.swiss verlangen aktuelle Daten.
+      - name: Haltestellenliste erzeugen
+        run: python3 tools/build_stops.py
+
+      - name: Keystore entpacken
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "Signatur-Secrets fehlen (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD)." >&2; exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          test -s "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Tests und Release-APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew :app:testReleaseUnitTest :app:assembleRelease --no-daemon
+
+      - name: APK benennen
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/keibuess-${GITHUB_REF_NAME}.apk"
+
+      # Testphase: als Vorabversion markiert, bis die Schwellen im Feld bestätigt sind.
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          generate_release_notes: true
+          prerelease: true

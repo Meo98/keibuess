@@ -17,7 +17,7 @@
 > **KeiBuess è in fase di test.** Funziona nella vita di tutti i giorni su un telefono (OnePlus, Android 17),
 > ma le soglie di rilevamento non sono ancora state tarate sul campo. Miglioro l'app
 > continuamente. Non fidarti ancora ciecamente: **acquistare il titolo di trasporto resta una tua responsabilità.**
-> Per ora non esiste un'app pronta (APK) – la compili tu stesso seguendo le istruzioni qui sotto.
+> Una versione preliminare pronta (APK) si trova sotto [Releases](https://github.com/Meo98/keibuess/releases). Puoi anche compilare l'app tu stesso seguendo le istruzioni qui sotto.
 
 <p align="center">
   <img src="docs/start.png" width="240" alt="Schermata iniziale: stato pronto, EasyRide senza check-in, scelta della modalità">
@@ -137,7 +137,7 @@ toccheresti tu – per il tuo viaggio reale, al prezzo giusto. La modalità «Au
 è un ausilio d'uso per te stesso; se le FFS la considerino un «uso conforme alle disposizioni»
 non è chiarito. Chi vuole andare sul sicuro usa «EasyRide öffnen» (apri EasyRide).
 
-**KeiBuess è disponibile nel Play Store o come APK?** Non ancora. Solo quando la fase di test sarà finita valuterò una pubblicazione.
+**KeiBuess è disponibile nel Play Store o come APK?** Come APK sì: le versioni preliminari si trovano sotto [Releases](https://github.com/Meo98/keibuess/releases). Nel Play Store no; altri store seguiranno forse dopo la fase di test.
 
 **Funziona con FAIRTIQ?** In parte: KeiBuess riconosce un viaggio FAIRTIQ in corso e resta silenziosa,
 ma per il promemoria apre l'app FFS.
